@@ -20,9 +20,13 @@
 !!    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
 !!    ep_max      |mm H2O        |maximum amount of transpiration (plant et) 
 !!                               |that can occur on current day in HRU
-!!    pet_day     |mm H2O        |potential evapotranspiration on current day in
-!!                               |HRU
-!!    vpd         |kPa           |vapor pressure deficit
+!!    nteger :: pet = 0 !! potential ET method code
+!! 0 = Priestley-Taylor
+!! 1 = Penman-Monteith
+!! 2 = Hargreaves
+!! 3 = read PET from file
+!! 4 = constant (bsn_prm%pet_const)
+         
 !!    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
 
 !!    ~ ~ ~ LOCAL DEFINITIONS ~ ~ ~
@@ -274,6 +278,9 @@
         iob = hru(j)%obj_no
         iwst = ob(iob)%wst
         pet_day = wst(iwst)%weat%pet
+        case (4) !! CONSTANT DAILY PET (basin-wide)
+        call pet_constant (pet_day)
+
   
       end select
        
